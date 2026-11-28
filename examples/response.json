@@ -1,0 +1,11 @@
+{
+  "scope": "Adds explicit zero-divisor validation.",
+  "risk": "low",
+  "reviewers": [
+    "Python backend maintainer"
+  ],
+  "test_gaps": [
+    "Verify zero divisor raises ValueError",
+    "Verify nonzero division remains unchanged"
+  ]
+}
