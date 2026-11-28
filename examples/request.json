@@ -1,0 +1,3 @@
+{
+  "diff": "diff --git a/math_utils.py b/math_utils.py\n--- a/math_utils.py\n+++ b/math_utils.py\n@@ -1,2 +1,4 @@\n def divide(a, b):\n+    if b == 0:\n+        raise ValueError('zero divisor')\n     return a / b"
+}
