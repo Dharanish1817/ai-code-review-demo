@@ -1,4 +1,6 @@
 from fastapi import FastAPI, HTTPException
+from pathlib import Path
+from fastapi.responses import FileResponse
 from schemas import Request, Summary
 from service import generate
 
@@ -19,3 +21,7 @@ def summarize(request: Request):
         return generate(diff)
     except Exception:
         raise HTTPException(502, "Summary provider unavailable")
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
