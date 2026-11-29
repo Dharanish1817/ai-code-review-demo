@@ -25,3 +25,10 @@ def summarize(request: Request):
 @app.get("/", include_in_schema=False)
 def home():
     return FileResponse(Path(__file__).parent / "static" / "index.html")
+
+@app.post("/analyze")
+def static_analysis(request: Request):
+    from analysis_engine import analyze
+    if not request.diff.startswith("diff --git ") or "\n@@" not in request.diff:
+        raise HTTPException(422, "Expected a unified Git text diff")
+    return analyze(request.diff)
