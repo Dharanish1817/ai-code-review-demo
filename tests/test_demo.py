@@ -48,3 +48,10 @@ def test_provider(monkeypatch, case):
         with pytest.raises(ValueError):
             generate(DIFF)
     sdk.return_value.__exit__.assert_called_once()
+
+def test_browser_page():
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert "PR Review Lab" in response.text
+    assert "/summarize" in response.text
