@@ -34,3 +34,6 @@ This is a local demonstration, not a production review system. Binary and rename
 
 ## Static analysis
 POST `/analyze` accepts the same diff payload and returns changed file paths, added/removed line counts and line-level heuristic findings. Rules flag dynamic execution, shell execution, disabled TLS verification, bare exceptions and debug output. These are review hints, not proven vulnerabilities; quoted strings and comments can trigger false positives. Only added lines in ordinary unified text hunks are analyzed.
+
+## Reviewer quick start
+Clone this repository, install requirements, then set `REVIEW_MODE=demo` in your shell and run `python -m uvicorn app:app`. Visit http://localhost:8000. For live AI, set `REVIEW_MODE=ai` and `OPENAI_API_KEY` in your shell. `.env.example` lists configuration variables; it is not automatically loaded. No credentials are required for the offline demo or automated tests.
