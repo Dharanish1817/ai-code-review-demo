@@ -24,10 +24,13 @@ curl -X POST http://localhost:8000/summarize -H "Content-Type: application/json"
 See examples/response.json for an illustrative response. GET /health checks process availability only.
 
 ## Tests
-Run python -m pytest -q. Fifteen test cases cover success, empty and malformed input, missing fields, oversized input and provider errors. Additional tests cover health, offline mode, provider refusals and missing completions. The provider is mocked. GitHub Actions runs the suite on pushes and PRs.
+Run python -m pytest -q. Eighteen test cases cover success, empty and malformed input, missing fields, oversized input and provider errors. Additional tests cover health, offline mode, provider refusals and missing completions. The provider is mocked. GitHub Actions runs the suite on pushes and PRs.
 
 ## Design
 See docs/architecture.md. app.py handles routing, schemas.py defines the request and response contracts, service.py handles the provider. OPENAI_MODEL optionally overrides the default gpt-4o-mini.
 
 ## Limitations
 This is a local demonstration, not a production review system. Binary and rename-only diffs are unsupported; validation is intentionally lightweight. AI summaries can be wrong and require human review. Do not send confidential diffs without permission. Authentication and rate limiting are not implemented. Live provider testing is pending. Historical AI prompts are unavailable; see AI_CHANGELOG.md.
+
+## Static analysis
+POST `/analyze` accepts the same diff payload and returns changed file paths, added/removed line counts and line-level heuristic findings. Rules flag dynamic execution, shell execution, disabled TLS verification, bare exceptions and debug output. These are review hints, not proven vulnerabilities; quoted strings and comments can trigger false positives. Only added lines in ordinary unified text hunks are analyzed.
