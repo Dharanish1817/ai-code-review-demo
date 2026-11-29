@@ -14,6 +14,9 @@ uvicorn app:app --reload
 On PowerShell use $env:OPENAI_API_KEY = "your_key" instead of export. Never commit keys.
 Open http://localhost:8000/docs for interactive API documentation.
 
+## Offline demo (no API key)
+Set `REVIEW_MODE=demo` (PowerShell: `$env:REVIEW_MODE = "demo"`) before starting Uvicorn. This deterministic keyword-based demonstration is not AI-generated and does not execute tests. The default mode is `ai`.
+
 ## Example
 ```sh
 curl -X POST http://localhost:8000/summarize -H "Content-Type: application/json" --data-binary @examples/request.json
@@ -21,7 +24,7 @@ curl -X POST http://localhost:8000/summarize -H "Content-Type: application/json"
 See examples/response.json for an illustrative response. GET /health checks process availability only.
 
 ## Tests
-Run python -m pytest -q. Six tests cover success, empty and malformed input, missing fields, oversized input and provider errors. The provider is mocked. GitHub Actions runs the suite on pushes and PRs.
+Run python -m pytest -q. Fourteen test cases cover success, empty and malformed input, missing fields, oversized input and provider errors. Additional tests cover health, offline mode, provider refusals and missing completions. The provider is mocked. GitHub Actions runs the suite on pushes and PRs.
 
 ## Design
 See docs/architecture.md. app.py handles routing, schemas.py defines the request and response contracts, service.py handles the provider. OPENAI_MODEL optionally overrides the default gpt-4o-mini.
